@@ -1,0 +1,60 @@
+{
+  "data": {
+    "dataset_path": "data/customer_churn_sample.csv",
+    "target_column": "churn",
+    "numeric_features": [
+      "age",
+      "tenure_months",
+      "monthly_charges",
+      "support_tickets"
+    ],
+    "categorical_features": [
+      "contract_type",
+      "payment_method",
+      "internet_service",
+      "paperless_billing"
+    ]
+  },
+  "split": {
+    "test_size": 0.25,
+    "random_state": 42,
+    "stratify": true
+  },
+  "model": {
+    "selection_metric": "roc_auc",
+    "candidates": {
+      "logistic_regression": {
+        "C": 1.0,
+        "solver": "liblinear",
+        "max_iter": 500,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "random_forest": {
+        "n_estimators": 250,
+        "max_depth": 6,
+        "min_samples_leaf": 2,
+        "class_weight": "balanced",
+        "random_state": 42
+      }
+    }
+  },
+  "mlflow": {
+    "tracking_uri": "file:./artifacts/mlflow_tracking",
+    "experiment_name": "customer-churn-training",
+    "registered_model_name": "customer-churn-classifier",
+    "artifact_location": "artifacts/mlartifacts",
+    "register_model": true
+  },
+  "artifacts": {
+    "model_output_path": "artifacts/models/churn_model.joblib",
+    "metadata_output_path": "artifacts/models/model_metadata.json",
+    "metrics_output_path": "artifacts/reports/metrics.json"
+  },
+  "api": {
+    "prediction_threshold": 0.5
+  },
+  "logging": {
+    "level": "INFO"
+  }
+}
